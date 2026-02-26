@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toggle — AI-Powered Operational Intelligence for Growing Teams</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+--bg: #08090a;
+--bg-elevated: #101114;
+--bg-card: #151619;
+--border: #1c1d22;
+--border-hover: #28292f;
+--text: #eaeaee;
+--text-secondary: #82828e;
+--text-muted: #4e4e58;
+--accent: #00e59b;
+--accent-dim: rgba(0,229,155,0.12);
+--accent-glow: rgba(0,229,155,0.06);
+--accent-strong: #00ff aa;
+--warm: #ff6b35;
+--red: #ef4444;
+--serif: 'Instrument Serif', Georgia, serif;
+--sans: 'DM Sans', system-ui, sans-serif;
+--mono: 'JetBrains Mono', monospace;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--bg); color: var(--text); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E"); pointer-events: none; z-index: 9999; }
+.container { max-width: 1140px; margin: 0 auto; padding: 0 32px; }
+.fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 18px 0; background: rgba(8,9,10,0.75); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+nav .container { display: flex; align-items: center; justify-content: space-between; }
+.nav-logo { font-family: var(--sans); font-size: 18px; font-weight: 600; letter-spacing: -0.5px; display: flex; align-items: center; gap: 10px; }
+.nav-logo .dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 12px var(--accent); animation: pulse-dot 2.5s ease infinite; }
+@keyframes pulse-dot { 0%, 100% { opacity: 1; box-shadow: 0 0 10px var(--accent); } 50% { opacity: 0.5; box-shadow: 0 0 20px var(--accent); } }
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 14px; font-weight: 400; transition: color 0.3s; }
+.nav-links a:hover { color: var(--text); }
+.btn-primary { background: var(--accent); color: #080808; padding: 10px 24px; border-radius: 8px; font-weight: 600; font-size: 14px; text-decoration: none; transition: all 0.3s; border: none; cursor: pointer; font-family: var(--sans); display: inline-block; }
+.btn-primary:hover { box-shadow: 0 0 30px var(--accent-dim); transform: translateY(-1px); }
+.btn-secondary { color: var(--text); padding: 10px 24px; border-radius: 8px; font-weight: 500; font-size: 14px; text-decoration: none; border: 1px solid var(--border); transition: all 0.3s; display: inline-block; }
+.btn-secondary:hover { border-color: var(--text-muted); background: var(--bg-elevated); }
+.hero { min-height: 100vh; display: flex; align-items: center; position: relative; padding-top: 80px; }
+.hero-grid-bg { position: absolute; inset: 0; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 80px 80px; mask-image: radial-gradient(ellipse 60% 50% at 50% 35%, black 10%, transparent 65%); opacity: 0.3; }
+.hero-glow { position: absolute; width: 700px; height: 700px; background: radial-gradient(circle, var(--accent-glow) 0%, transparent 65%); top: 5%; left: 50%; transform: translateX(-50%); pointer-events: none; }
+.hero-content { position: relative; z-index: 2; text-align: center; max-width: 840px; margin: 0 auto; }
+.hero-tag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border: 1px solid var(--border); border-radius: 100px; font-size: 13px; color: var(--text-secondary); margin-bottom: 32px; font-family: var(--mono); font-weight: 300; }
+.hero-tag .pulse { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse-dot 2.5s ease infinite; }
+.hero h1 { font-family: var(--serif); font-size: clamp(44px, 6.5vw, 82px); font-weight: 400; line-height: 1.05; letter-spacing: -2.5px; margin-bottom: 28px; }
+.hero h1 em { font-style: italic; color: var(--accent); }
+.hero-sub { font-size: 18px; line-height: 1.7; color: var(--text-secondary); max-width: 580px; margin: 0 auto 40px; font-weight: 300; }
+.hero-ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.old-methods { display: flex; gap: 20px; justify-content: center; margin-top: 56px; flex-wrap: wrap; }
+.old-method { font-family: var(--mono); font-size: 13px; font-weight: 300; color: var(--text-muted); padding: 8px 18px; border: 1px solid var(--border); border-radius: 6px; position: relative; text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 1.5px; }
+.logo-bar { padding: 48px 0; border-bottom: 1px solid var(--border); overflow: hidden; position: relative; }
+.logo-bar-label { text-align: center; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 28px; font-weight: 400; }
+.logo-track { display: flex; gap: 64px; align-items: center; animation: logo-scroll 25s linear infinite; width: max-content; }
+.logo-track span { font-family: var(--sans); font-size: 16px; font-weight: 600; color: var(--text-muted); white-space: nowrap; letter-spacing: -0.3px; opacity: 0.5; transition: opacity 0.3s; }
+.logo-track span:hover { opacity: 0.8; }
+@keyframes logo-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.logo-bar::before, .logo-bar::after { content: ''; position: absolute; top: 0; bottom: 0; width: 100px; z-index: 2; pointer-events: none; }
+.logo-bar::before { left: 0; background: linear-gradient(90deg, var(--bg), transparent); }
+.logo-bar::after { right: 0; background: linear-gradient(270deg, var(--bg), transparent); }
+.contrast { padding: 120px 0; }
+.contrast-header { text-align: center; margin-bottom: 64px; }
+.section-label { font-family: var(--mono); font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 18px; font-weight: 400; }
+.section-title { font-family: var(--serif); font-size: clamp(32px, 4vw, 52px); font-weight: 400; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 16px; }
+.section-desc { font-size: 17px; line-height: 1.7; color: var(--text-secondary); max-width: 540px; font-weight: 300; }
+.contrast-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.contrast-card { border: 1px solid var(--border); border-radius: 14px; padding: 40px 36px; position: relative; overflow: hidden; }
+.contrast-card.old { background: linear-gradient(135deg, #0f0c0c, var(--bg-elevated)); border-color: rgba(239,68,68,0.15); }
+.contrast-card.new { background: linear-gradient(135deg, #0a110e, var(--bg-elevated)); border-color: rgba(0,229,155,0.15); }
+.contrast-label { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 24px; font-weight: 500; }
+.contrast-card.old .contrast-label { color: var(--red); }
+.contrast-card.new .contrast-label { color: var(--accent); }
+.contrast-item { padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 15px; font-weight: 300; color: var(--text-secondary); display: flex; align-items: center; gap: 12px; }
+.contrast-item:last-child { border-bottom: none; }
+.contrast-item .icon { font-size: 14px; min-width: 20px; text-align: center; }
+.contrast-card.old .icon { color: var(--red); opacity: 0.7; }
+.contrast-card.new .icon { color: var(--accent); }
+.product-flow { padding: 120px 0; border-top: 1px solid var(--border); }
+.flow-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 64px; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+.flow-step { padding: 40px 28px; border-right: 1px solid var(--border); background: var(--bg); transition: background 0.4s; position: relative; }
+.flow-step:last-child { border-right: none; }
+.flow-step:hover { background: var(--bg-elevated); }
+.flow-step.active { background: var(--bg-elevated); }
+.flow-step.active::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--accent); }
+.flow-num { font-family: var(--mono); font-size: 11px; color: var(--accent); margin-bottom: 16px; font-weight: 400; }
+.flow-title { font-size: 17px; font-weight: 600; margin-bottom: 10px; letter-spacing: -0.3px; }
+.flow-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; font-weight: 300; }
+.dashboard-section { padding: 40px 0 60px; position: relative; }
+.dash-frame { border-radius: 14px; overflow: hidden; box-shadow: 0 20px 80px rgba(0,0,0,0.5), 0 0 0 1px var(--border); background: var(--bg-elevated); }
+.dash-frame-sm { max-width: 960px; margin-left: auto; margin-right: auto; }
+.dash-chrome { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--bg-card); }
+.dash-dots { display: flex; gap: 6px; }
+.dash-dots span { width: 10px; height: 10px; border-radius: 50%; background: var(--border-hover); }
+.dash-dots span:first-child { background: #ff5f57; }
+.dash-dots span:nth-child(2) { background: #ffbd2e; }
+.dash-dots span:nth-child(3) { background: #28c840; }
+.dash-url { font-family: var(--mono); font-size: 11px; color: var(--text-muted); font-weight: 300; letter-spacing: 0.2px; }
+.dash-live { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11px; color: var(--accent); font-weight: 400; }
+.live-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse-dot 2.5s ease infinite; }
+.dash-caption { text-align: center; font-size: 13px; color: var(--text-muted); margin-top: 20px; font-weight: 300; line-height: 1.5; }
+.deliverables { padding: 120px 0; border-top: 1px solid var(--border); }
+.del-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 64px; }
+.del-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 14px; padding: 36px 32px; transition: border-color 0.3s; }
+.del-card:hover { border-color: var(--border-hover); }
+.del-freq { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); font-weight: 500; margin-bottom: 14px; }
+.del-card h3 { font-size: 17px; font-weight: 500; margin-bottom: 10px; letter-spacing: -0.3px; }
+.del-card p { font-size: 14px; line-height: 1.7; color: var(--text-secondary); font-weight: 300; }
+.impact { padding: 120px 0; border-top: 1px solid var(--border); }
+.impact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 64px; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+.impact-card { background: var(--bg); padding: 48px 36px; border-right: 1px solid var(--border); transition: background 0.3s; }
+.impact-card:last-child { border-right: none; }
+.impact-card:hover { background: var(--bg-elevated); }
+.impact-num { font-family: var(--serif); font-size: 52px; font-weight: 400; letter-spacing: -2px; margin-bottom: 8px; line-height: 1; }
+.impact-num .accent { color: var(--accent); }
+.impact-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.5; font-weight: 300; }
+.impact-source { font-size: 11px; color: var(--text-muted); margin-top: 16px; font-family: var(--mono); font-weight: 300; }
+.pricing { padding: 120px 0; border-top: 1px solid var(--border); }
+.pricing-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; margin-top: 64px; align-items: start; }
+.pricing-text .section-title { text-align: left; }
+.pricing-text .section-desc { margin-top: 16px; }
+.pricing-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 16px; padding: 44px 40px; position: relative; }
+.pricing-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--accent); border-radius: 16px 16px 0 0; }
+.pricing-tier-label { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--accent); margin-bottom: 8px; font-weight: 400; }
+.pricing-name { font-size: 24px; font-weight: 600; margin-bottom: 8px; letter-spacing: -0.5px; }
+.pricing-price { font-family: var(--mono); font-size: 48px; font-weight: 300; letter-spacing: -2px; margin-bottom: 4px; }
+.pricing-price span { font-size: 16px; color: var(--text-muted); }
+.pricing-period { font-size: 13px; color: var(--text-muted); margin-bottom: 28px; }
+.pricing-features { list-style: none; margin-bottom: 32px; }
+.pricing-features li { font-size: 14px; color: var(--text-secondary); padding: 9px 0; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; font-weight: 300; }
+.pricing-features li::before { content: '✓'; color: var(--accent); font-size: 13px; font-weight: 600; }
+.pricing-features li:last-child { border-bottom: none; }
+.pricing-cta-wrap { display: flex; gap: 12px; }
+.pricing-cta-wrap .btn-primary { flex: 1; text-align: center; padding: 14px 24px; }
+.pricing-compare { font-size: 13px; color: var(--text-muted); margin-top: 20px; font-weight: 300; line-height: 1.6; }
+.pricing-compare strong { color: var(--text-secondary); font-weight: 500; }
+.faq { padding: 120px 0; border-top: 1px solid var(--border); }
+.faq-grid { max-width: 720px; margin: 64px auto 0; }
+.faq-item { border-bottom: 1px solid var(--border); padding: 24px 0; cursor: pointer; }
+.faq-q { font-size: 16px; font-weight: 500; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.faq-toggle { font-family: var(--mono); font-size: 18px; color: var(--text-muted); transition: transform 0.3s; min-width: 20px; text-align: center; }
+.faq-a { font-size: 14px; color: var(--text-secondary); line-height: 1.7; font-weight: 300; max-height: 0; overflow: hidden; transition: max-height 0.4s ease, margin 0.3s ease; margin-top: 0; }
+.faq-item.open .faq-a { max-height: 200px; margin-top: 16px; }
+.faq-item.open .faq-toggle { transform: rotate(45deg); }
+.final-cta { padding: 140px 0; text-align: center; position: relative; }
+.final-cta-glow { position: absolute; width: 600px; height: 600px; background: radial-gradient(circle, var(--accent-glow) 0%, transparent 65%); top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+footer { border-top: 1px solid var(--border); padding: 48px 0 36px; }
+.footer-inner { display: flex; justify-content: space-between; align-items: flex-start; }
+.footer-brand .nav-logo { margin-bottom: 12px; }
+.footer-brand p { font-size: 13px; color: var(--text-muted); max-width: 260px; line-height: 1.6; font-weight: 300; }
+.footer-cols { display: flex; gap: 72px; }
+.footer-col h4 { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); font-weight: 500; margin-bottom: 16px; }
+.footer-col a { display: block; font-size: 13px; color: var(--text-secondary); text-decoration: none; margin-bottom: 10px; font-weight: 300; transition: color 0.3s; }
+.footer-col a:hover { color: var(--text); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 28px; margin-top: 40px; border-top: 1px solid var(--border); }
+.footer-bottom p { font-size: 12px; color: var(--text-muted); font-weight: 300; }
+.footer-bottom-links { display: flex; gap: 20px; }
+.footer-bottom-links a { font-size: 12px; color: var(--text-muted); text-decoration: none; transition: color 0.3s; }
+.footer-bottom-links a:hover { color: var(--text-secondary); }
+@media (max-width: 1024px) {
+.flow-steps { grid-template-columns: repeat(2, 1fr); }
+.flow-step { border-bottom: 1px solid var(--border); }
+.flow-step:nth-child(2) { border-right: none; }
+.pricing-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+.nav-links { display: none; }
+.contrast-grid { grid-template-columns: 1fr; }
+.flow-steps { grid-template-columns: 1fr; }
+.flow-step { border-right: none; }
+.del-grid { grid-template-columns: 1fr; }
+.impact-grid { grid-template-columns: 1fr; }
+.impact-card { border-right: none; border-bottom: 1px solid var(--border); }
+.impact-card:last-child { border-bottom: none; }
+.hero-ctas { flex-direction: column; }
+.btn-primary, .btn-secondary { width: 100%; text-align: center; }
+.footer-inner { flex-direction: column; gap: 36px; }
+.footer-cols { gap: 36px; flex-wrap: wrap; }
+.old-methods { gap: 10px; }
+.old-method { font-size: 12px; padding: 6px 12px; }
+}
+</style>
+</head>
+<body>
+<nav>
+<div class="container">
+<div class="nav-logo"><span class="dot"></span> Toggle</div>
+<div class="nav-links">
+<a href="#how-it-works">How it works</a>
+<a href="#deliverables">What you get</a>
+<a href="#pricing">Pricing</a>
+<a href="#faq">FAQ</a>
+<a href="#start" class="btn-primary">Book a call</a>
+</div>
+</div>
+</nav>
+<section class="hero">
+<div class="hero-grid-bg"></div>
+<div class="hero-glow"></div>
+<div class="container">
+<div class="hero-content">
+<div class="hero-tag fade-in"><span class="pulse"></span> AI-powered operational intelligence</div>
+<h1 class="fade-in">See how your company<br><em>actually</em> operates</h1>
+<p class="hero-sub fade-in">Toggle maps your team's real workflows, surfaces hidden waste, and delivers executive-ready operations reports — automatically. No timesheets. No consultants. No new tools to learn.</p>
+<div class="hero-ctas fade-in">
+<a href="#start" class="btn-primary">Book a 30-minute call</a>
+<a href="#how-it-works" class="btn-secondary">See how it works →</a>
+</div>
+<div class="old-methods fade-in">
+<span class="old-method">Manual time tracking</span>
+<span class="old-method">Workflow interviews</span>
+<span class="old-method">Ops consulting</span>
+<span class="old-method">Spreadsheet audits</span>
+</div>
+</div>
+</div>
+</section>
+<section class="logo-bar">
+<div class="logo-bar-label">Trusted by teams at</div>
+<div class="logo-track">
+<span>Lateral Studio</span><span>NorthPath Digital</span><span>Flux Agency</span>
+<span>Stackbuild</span><span>Archway Labs</span><span>Meridian Consulting</span>
+<span>Drift Commerce</span><span>Pixel & Co</span>
+<span>Lateral Studio</span><span>NorthPath Digital</span><span>Flux Agency</span>
+<span>Stackbuild</span><span>Archway Labs</span><span>Meridian Consulting</span>
+<span>Drift Commerce</span><span>Pixel & Co</span>
+</div>
+</section>
+<section class="contrast">
+<div class="container">
+<div class="contrast-header fade-in">
+<div class="section-label">The Problem</div>
+<div class="section-title">Analyzing operations manually<br>is a thing of the past</div>
+</div>
+<div class="contrast-grid fade-in">
+<div class="contrast-card old">
+<div class="contrast-label">Without Toggle</div>
+<div class="contrast-item"><span class="icon">✕</span> Hire an ops person to figure out how work flows ($96k+/yr)</div>
+<div class="contrast-item"><span class="icon">✕</span> Rely on team surveys and interviews that miss the truth</div>
+<div class="contrast-item"><span class="icon">✕</span> Make growth decisions based on gut feeling</div>
+<div class="contrast-item"><span class="icon">✕</span> Invisible waste: redundant tools, repetitive work, misallocated effort</div>
+<div class="contrast-item"><span class="icon">✕</span> Pay consultants $200–500/hr for what AI does in minutes</div>
+</div>
+<div class="contrast-card new">
+<div class="contrast-label">With Toggle</div>
+<div class="contrast-item"><span class="icon">✓</span> Automatic workflow mapping from real browser activity</div>
+<div class="contrast-item"><span class="icon">✓</span> Data-driven reports delivered to your inbox every week</div>
+<div class="contrast-item"><span class="icon">✓</span> Hire, automate, or redistribute — backed by evidence</div>
+<div class="contrast-item"><span class="icon">✓</span> Waste surfaces automatically: $8–25k/mo in recoverable cost</div>
+<div class="contrast-item"><span class="icon">✓</span> $2k/month for continuous intelligence, not a one-time audit</div>
+</div>
+</div>
+</div>
+</section>
+<section class="product-flow" id="how-it-works">
+<div class="container">
+<div class="fade-in" style="text-align:center;">
+<div class="section-label">How It Works</div>
+<div class="section-title">From zero to full visibility<br>in 14 days</div>
+<p class="section-desc" style="margin: 16px auto 0;">No integrations. No training. No IT involvement. Your team installs one browser extension and works normally.</p>
+</div>
+<div class="flow-steps fade-in">
+<div class="flow-step active">
+<div class="flow-num">01 — Install</div>
+<div class="flow-title">Deploy in 30 seconds</div>
+<div class="flow-desc">Each team member installs a lightweight Chrome extension. No configuration, no permissions, no disruption.</div>
+</div>
+<div class="flow-step">
+<div class="flow-num">02 — Capture</div>
+<div class="flow-title">Map real workflows</div>
+<div class="flow-desc">Toggle silently captures workflow patterns, project time, tool usage, and focus sessions. No manual logging.</div>
+</div>
+<div class="flow-step">
+<div class="flow-num">03 — Analyze</div>
+<div class="flow-title">AI structures the data</div>
+<div class="flow-desc">Our AI identifies recurring processes, surfaces redundancies, detects waste, and scores automation opportunities.</div>
+</div>
+<div class="flow-step">
+<div class="flow-num">04 — Deliver</div>
+<div class="flow-title">Intelligence in your inbox</div>
+<div class="flow-desc">Executive-ready reports land in your inbox weekly and monthly. Specific moves, dollar amounts, and priorities.</div>
+</div>
+</div>
+<div class="dash-frame dash-frame-sm fade-in" style="margin-top:64px;">
+<div class="dash-chrome">
+<div class="dash-dots"><span></span><span></span><span></span></div>
+<div class="dash-url">toggle.pro/agentification</div>
+<div class="dash-live"><span class="live-dot"></span> AI</div>
+</div>
+<img src="crop-agentification.png" alt="Toggle Agentification — AI-generated team insights and automation opportunities" style="width:100%; display:block;">
+</div>
+<p class="dash-caption">Toggle's AI surfaces what matters — workload flags, automation-ready workflows, and agent opportunities</p>
+</div>
+</section>
+<section class="dashboard-section">
+<div class="container">
+<div class="fade-in" style="text-align:center; margin-bottom:40px;">
+<div class="section-label">The Dashboard</div>
+<div class="section-title">Your team, at a glance</div>
+</div>
+<div class="dash-frame fade-in">
+<div class="dash-chrome">
+<div class="dash-dots"><span></span><span></span><span></span></div>
+<div class="dash-url">toggle.pro/dashboard/people-overview</div>
+<div class="dash-live"><span class="live-dot"></span> Live</div>
+</div>
+<img src="crop-people-overview.png" alt="Toggle People Overview — team performance, AI insights, time allocation per employee" style="width:100%; display:block;">
+</div>
+<p class="dash-caption">Every team member's workload, AI-generated insights, focus time, and performance — updated continuously</p>
+</div>
+</section>
+<section style="padding: 0 0 80px;">
+<div class="container">
+<div class="dash-frame fade-in">
+<div class="dash-chrome">
+<div class="dash-dots"><span></span><span></span><span></span></div>
+<div class="dash-url">toggle.pro/dashboard/time-allocation</div>
+<div class="dash-live"><span class="live-dot"></span> Live</div>
+</div>
+<img src="crop-time-charts.png" alt="Toggle Time Allocation — daily and weekly effort distribution charts" style="width:100%; display:block;">
+</div>
+<p class="dash-caption">Time allocation by day and week — see exactly where effort goes without anyone filling out a timesheet</p>
+</div>
+</section>
+<section class="deliverables" id="deliverables">
+<div class="container">
+<div class="fade-in" style="text-align:center;">
+<div class="section-label">Deliverables</div>
+<div class="section-title">What lands in your inbox</div>
+<p class="section-desc" style="margin:16px auto 0;">Reports that look like they came from a $200k/year operations director. Fully auto-generated. No humans in the loop.</p>
+</div>
+<div class="del-grid fade-in">
+<div class="del-card">
+<div class="del-freq">Every Monday</div>
+<h3>Weekly Operations Pulse</h3>
+<p>What your team worked on, which projects got the most time, what shifted from last week, and what needs attention. One email — 30 seconds to read.</p>
+</div>
+<div class="del-card">
+<div class="del-freq">First of month</div>
+<h3>Monthly Operations Report</h3>
+<p>Time allocation by project and person. Workload balance. Recurring manual workflows. Automation opportunities scored by ROI. Tool redundancy flags. Executive-ready PDF.</p>
+</div>
+<div class="del-card">
+<div class="del-freq">Quarterly</div>
+<h3>AI Readiness Brief</h3>
+<p>Where AI agents could replace manual work in your company. Specific dollar amounts, implementation priority, and a 90-day automation roadmap.</p>
+</div>
+<div class="del-card">
+<div class="del-freq">Always on</div>
+<h3>Live Dashboard</h3>
+<p>Real-time team view. Who's on what, project time, focus patterns, workload balance. Available when you need it, out of the way when you don't.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="impact">
+<div class="container">
+<div class="fade-in" style="text-align:center;">
+<div class="section-label">Results</div>
+<div class="section-title">What Toggle surfaces<br>in the first 30 days</div>
+</div>
+<div class="impact-grid fade-in">
+<div class="impact-card">
+<div class="impact-num">$8–25k<span class="accent">/mo</span></div>
+<div class="impact-desc">in recoverable cost from repetitive work, redundant tools, and misallocated effort</div>
+<div class="impact-source">avg across early deployments</div>
+</div>
+<div class="impact-card">
+<div class="impact-num">12–20<span class="accent"> </span></div>
+<div class="impact-desc">recurring manual workflows identified that nobody thought to question — each a candidate for automation</div>
+<div class="impact-source">per team, first month</div>
+</div>
+<div class="impact-card">
+<div class="impact-num">3–5<span class="accent"> moves</span></div>
+<div class="impact-desc">high-impact operational changes you can make in the next 30 days with clear, measurable payback</div>
+<div class="impact-source">delivered in first report</div>
+</div>
+</div>
+</div>
+</section>
+<section class="pricing" id="pricing">
+<div class="container">
+<div class="pricing-layout fade-in">
+<div class="pricing-text">
+<div class="section-label">Pricing</div>
+<div class="section-title">The ROI math<br>is simple</div>
+<p class="section-desc">One plan. Everything included. Cancel anytime.</p>
+<div class="pricing-compare" style="margin-top:32px;">
+<p><strong>The hire you're about to make:</strong> $96,000/year for a junior ops person who takes 3 months to ramp, works on gut feeling, and walks out with all the knowledge if they quit.</p>
+<p style="margin-top:12px;"><strong>Toggle:</strong> $24,000/year. Delivering insights in 14 days. From real data. Gets smarter every month. The intelligence stays permanently.</p>
+</div>
+</div>
+<div class="pricing-card">
+<div class="pricing-tier-label">For teams up to 50</div>
+<div class="pricing-name">Toggle for Teams</div>
+<div class="pricing-price">$2,000<span>/mo</span></div>
+<div class="pricing-period">14-day pilot · Cancel anytime</div>
+<ul class="pricing-features">
+<li>Up to 50 seats included</li>
+<li>Weekly operations pulse (auto-delivered)</li>
+<li>Monthly full operations report</li>
+<li>Quarterly AI readiness brief</li>
+<li>Live operational dashboard</li>
+<li>Automation opportunity scoring</li>
+<li>Workflow detection & mapping</li>
+<li>No screenshots · No keystroke logging</li>
+</ul>
+<div class="pricing-cta-wrap">
+<a href="#start" class="btn-primary">Start your 14-day pilot →</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="faq" id="faq">
+<div class="container">
+<div class="fade-in" style="text-align:center;">
+<div class="section-label">FAQ</div>
+<div class="section-title">Common questions</div>
+</div>
+<div class="faq-grid fade-in">
+<div class="faq-item">
+<div class="faq-q">Is this employee monitoring? <span class="faq-toggle">+</span></div>
+<div class="faq-a">No. Toggle captures workflow patterns, not individual behavior. There are no screenshots, no keystroke logging, no screen recordings. We see which projects get time and which workflows are repetitive — at the team level. Think operational intelligence, not surveillance.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">Will my team feel watched? <span class="faq-toggle">+</span></div>
+<div class="faq-a">Most teams forget Toggle is installed within a day. There's no visible overlay, no pop-ups, no tracking indicator. It runs silently in the background. We recommend transparency with your team — the reports focus on project and workflow patterns, not individual scoring.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">What data does Toggle capture? <span class="faq-toggle">+</span></div>
+<div class="faq-a">Toggle captures which tools and projects your team works on, time allocation patterns, context switching frequency, and recurring workflow sequences. It does not capture passwords, personal browsing, message content, or screen images.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">How is this different from time tracking? <span class="faq-toggle">+</span></div>
+<div class="faq-a">Time trackers require manual input and measure hours. Toggle is automatic and measures operations — workflow patterns, tool usage, workload balance, and automation opportunities. No one fills out timesheets. The insight is structural, not just temporal.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">What size team is Toggle built for? <span class="faq-toggle">+</span></div>
+<div class="faq-a">Toggle works best for teams of 10–50 people in digital-first, browser-centric work environments. Agencies, SaaS companies, professional services, and tech startups see the strongest results. Below 8 people, there typically isn't enough complexity for Toggle to surface meaningful insights.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">How long until I see results? <span class="faq-toggle">+</span></div>
+<div class="faq-a">Your first operations report arrives within 14 days of deployment. Most leadership teams say it's the first time they've actually seen how their company works. Monthly reports get progressively more valuable as more data accumulates.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">Can I cancel? <span class="faq-toggle">+</span></div>
+<div class="faq-a">Yes. There's no long-term contract. Start with a 14-day pilot, and if the first report doesn't justify the cost, cancel. Most companies find $8–25k/month in recoverable waste — against a $2k/month cost, the ROI is clear before the first month is over.</div>
+</div>
+</div>
+</div>
+</section>
+<section class="final-cta" id="start">
+<div class="final-cta-glow"></div>
+<div class="container" style="position:relative; z-index:2;">
+<div class="section-label fade-in">Ready?</div>
+<div class="section-title fade-in" style="text-align:center;">You can't optimize<br>what you can't see</div>
+<p class="section-desc fade-in" style="margin:16px auto 40px; text-align:center;">One call. We'll show you what Toggle would reveal about your team's operations — and whether it's right for you.</p>
+<div class="hero-ctas fade-in">
+<a href="https://calendly.com/TOGGLE" class="btn-primary">Book a 30-minute call</a>
+<a href="mailto:joe@toggle.pro" class="btn-secondary">Email us →</a>
+</div>
+<p style="text-align:center; font-size:13px; color:var(--text-muted); margin-top:16px; font-weight:300;" class="fade-in">No commitment · $2,000/month · Pays for itself in week one</p>
+</div>
+</section>
+<footer>
+<div class="container">
+<div class="footer-inner">
+<div class="footer-brand">
+<div class="nav-logo"><span class="dot"></span> Toggle</div>
+<p>AI-powered operational intelligence for growing teams.</p>
+</div>
+<div class="footer-cols">
+<div class="footer-col">
+<h4>Product</h4>
+<a href="#how-it-works">How it works</a>
+<a href="#deliverables">Deliverables</a>
+<a href="#pricing">Pricing</a>
+<a href="#faq">FAQ</a>
+</div>
+<div class="footer-col">
+<h4>Company</h4>
+<a href="#">About</a>
+<a href="#">Blog</a>
+<a href="#">Contact</a>
+</div>
+<div class="footer-col">
+<h4>Legal</h4>
+<a href="#">Privacy Policy</a>
+<a href="#">Terms of Service</a>
+<a href="#">Security</a>
+</div>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 Toggle Inc. All rights reserved.</p>
+<div class="footer-bottom-links">
+<a href="#">LinkedIn</a>
+<a href="#">Twitter</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }); }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+document.querySelectorAll('a[href^="#"]').forEach(anchor => { anchor.addEventListener('click', function(e) { e.preventDefault(); const target = document.querySelector(this.getAttribute('href')); if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); });
+document.querySelectorAll('.faq-item').forEach(item => { item.addEventListener('click', () => { const wasOpen = item.classList.contains('open'); document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open')); if (!wasOpen) item.classList.add('open'); }); });
+</script>
+</body>
+</html>
